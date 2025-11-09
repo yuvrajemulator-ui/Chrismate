@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Gift!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, #0a3d62, #3c6382); /* Darker blue Christmas sky */
+            color: #fff; /* White text for contrast */
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Snowfall effect */
+        .snow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .snow-flake {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: snowfall linear infinite;
+        }
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+
+        .christmas-message {
+            font-family: 'Pacifico', cursive; /* More festive font */
+            font-size: 3em; /* Larger font size */
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffda6a; /* Gold color for heading */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(-30px);
+            animation: fadeInSlideDown 1s forwards;
+            animation-delay: 0.5s;
+            z-index: 1; /* Above snow */
+        }
+
+        .sender-info {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            color: #a4e5ed; /* Light blue/silver for sender info */
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeInSlideDown 1s forwards;
+            animation-delay: 1s;
+            z-index: 1;
+        }
+        .sender-info p {
+            margin: 8px 0;
+        }
+        .sender-info a {
+            color: #ffda6a; /* Gold for website link */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .sender-info a:hover {
+            color: #ffffff;
+        }
+
+        .christmas-image {
+            width: 250px; /* Slightly larger image */
+            height: auto;
+            margin-bottom: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: scale(0.7);
+            animation: popIn 1s forwards cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Bouncy animation */
+            animation-delay: 1.8s;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.1em;
+            color: #a4e5ed;
+            margin-top: -20px; /* Adjust as needed to align with image */
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 2s;
+            z-index: 1;
+        }
+
+        .input-container {
+            margin-top: 25px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 2.5s;
+            z-index: 1;
+        }
+
+        .input-container input[type="text"] {
+            padding: 12px 18px;
+            border: 2px solid #e74c3c; /* Christmas Red border */
+            border-radius: 10px;
+            font-size: 1.1em;
+            width: 280px;
+            max-width: 85%;
+            margin-right: 12px;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            color: #333;
+        }
+
+        .input-container input[type="text"]:focus {
+            border-color: #f39c12; /* Orange focus */
+            box-shadow: 0 0 8px rgba(243, 156, 18, 0.6);
+        }
+
+        .input-container button {
+            padding: 12px 25px;
+            background-color: #c1cc2e; /* Christmas Green button (adjusted from previous green) */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .input-container button:hover {
+            background-color: #27ae60; /* Darker Green */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .share-link-container {
+            margin-top: 35px;
+            font-size: 1.2em;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInSlideUp 1s forwards;
+            animation-delay: 3s;
+            z-index: 1;
+        }
+
+        .share-link-container p {
+            color: #e0f2f7; /* Light blue text for instructions */
+            margin-bottom: 20px;
+        }
+
+        .share-link-container button {
+            padding: 12px 25px;
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .share-link-container button:hover {
+            background-color: #1DA851; /* Darker WhatsApp Green */
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .share-link-container button i {
+            margin-right: 10px;
+            font-size: 1.3em;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInSlideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Confetti effect */
+        .confetti {
+            position: absolute;
+            width: 12px; 
+            height: 12px;
+            border-radius: 50%;
+            animation: confetti-fall 6s forwards; 
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translate(var(--x, 0), var(--y, 0)) rotate(0deg); opacity: 1; }
+            100% { transform: translate(var(--x, 0), 100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Adsterra ad container styles */
+        .adsterra-ad-container {
+            position: fixed; /* Fixes the ad to the viewport */
+            bottom: 0; /* Positions it at the bottom */
+            left: 50%; /* Centers horizontally */
+            transform: translateX(-50%); /* Adjusts for centering */
+            width: 320px; /* Ad width */
+            height: 50px; /* Ad height */
+            z-index: 9999; /* Ensures it's on top of everything */
+            background-color: rgba(0, 0, 0, 0.5); /* Optional: semi-transparent background for ad */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Hide any overflow from the iframe */
+        }
+    </style>
+</head>
+<body>
+    <div class="snow"></div> <!-- Snowfall container -->
+
+    <div class="christmas-message" id="christmasMessage">आपको मिला है एक Special क्रिसमस की बधाई!</div>
+    <div class="sender-info" id="senderInfo">
+        <p id="displaySenderName"></p>
+        <p id="displayWebsite"></p>
+    </div>
+
+    <!-- Replace with your Christmas GIF image URL -->
+    <img src="https://media.discordapp.net/attachments/1418784537487609957/1436998421067202570/eb4058219d80f9957ed8fa12b3921208.gif?ex=6911a491&is=69105311&hm=ffeae0a407e474c16cbb15618b1807cc82cd374e638e6527cd18440809da9520&=" alt="Merry Christmas Gift" class="christmas-image" id="christmasImage">
+    <div class="tagline">आप भी बनाएं खास दोस्तों के लिए</div>
+
+    <div class="input-container" id="nameInputContainer">
+        <input type="text" id="yourName" placeholder="अपना नाम यहाँ लिखें">
+        <button onclick="generateLinkAndShowShare()">अपना बनाएँ</button>
+    </div>
+
+    <div class="share-link-container" id="shareLinkContainer" style="display: none;">
+        <p>Share With Friends</p>
+        <button onclick="shareOnWhatsApp()">
+            <i class="fab fa-whatsapp"></i> WhatsApp पर शेयर करें
+        </button>
+    </div>
+
+    <!-- Audio Player for happy.mp3 -->
+    <audio id="background-music" loop autoplay>
+        <source src="happy.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Adsterra Ad Container -->
+    <div class="adsterra-ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '878886a326675d86f37119991816a70c',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/878886a326675d86f37119991816a70c/invoke.js"></script>
+    </div>
+
+    <script>
+        const christmasMessage = document.getElementById('christmasMessage');
+        const displaySenderName = document.getElementById('displaySenderName');
+        const displayWebsite = document.getElementById('displayWebsite');
+        const senderInfo = document.getElementById('senderInfo');
+        const nameInputContainer = document.getElementById('nameInputContainer');
+        const shareLinkContainer = document.getElementById('shareLinkContainer');
+        const christmasImage = document.getElementById('christmasImage');
+        const snowfallContainer = document.querySelector('.snow');
+        const backgroundMusic = document.getElementById('background-music'); // Reference to audio element
+
+        let generatedShareLink = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const sender = urlParams.get('from');
+
+            const currentBaseUrl = window.location.origin + window.location.pathname;
+
+            if (sender) {
+                displaySenderName.textContent = `${decodeURIComponent(sender)} के तरफ से आपको क्रिसमस की हार्दिक शुभकामनाएँ!`;
+                senderInfo.style.opacity = 1;
+                senderInfo.style.transform = 'translateY(0)';
+
+                nameInputContainer.style.display = 'block';
+
+                christmasMessage.style.opacity = 1;
+                christmasMessage.style.transform = 'translateY(0)';
+                christmasImage.style.opacity = 1;
+                christmasImage.style.transform = 'scale(1)';
+                document.querySelector('.tagline').style.opacity = 1; // Show tagline
+                nameInputContainer.style.opacity = 1;
+                nameInputContainer.style.animationDelay = '2.5s'; 
+
+                setTimeout(createConfetti, 2000); 
+
+            } else {
+                displaySenderName.textContent = '';
+                displayWebsite.textContent = ''; 
+                nameInputContainer.style.opacity = 1; 
+                nameInputContainer.style.animationDelay = '2.5s'; 
+                document.querySelector('.tagline').style.opacity = 1; // Show tagline
+            }
+            createSnowflakes(); 
+
+            // Attempt to play audio on user interaction
+            // This is needed due to browser autoplay policies
+            const playAudioOnInteraction = () => {
+                backgroundMusic.play().catch(error => {
+                    console.log("Audio autoplay was prevented:", error);
+                    // You might want to show a play button here if autoplay fails
+                });
+                document.removeEventListener('click', playAudioOnInteraction);
+                document.removeEventListener('keydown', playAudioOnInteraction);
+                // Also try to play if page is just clicked or interacted with
+                window.removeEventListener('focus', playAudioOnInteraction);
+            };
+
+            // Add event listeners for user interaction to attempt playing audio
+            document.addEventListener('click', playAudioOnInteraction);
+            document.addEventListener('keydown', playAudioOnInteraction);
+            // Fallback for focus on the window
+            window.addEventListener('focus', playAudioOnInteraction);
+        });
+
+
+        function generateLinkAndShowShare() {
+            const yourName = document.getElementById('yourName').value;
+            if (yourName.trim() === '') {
+                alert('कृपया अपना नाम दर्ज करें!');
+                return;
+            }
+
+            const currentBaseUrl = window.location.origin + window.location.pathname;
+            generatedShareLink = `${currentBaseUrl}?from=${encodeURIComponent(yourName)}`;
+            
+            nameInputContainer.style.display = 'none';
+            shareLinkContainer.style.display = 'block';
+            shareLinkContainer.style.opacity = 1;
+            shareLinkContainer.style.transform = 'translateY(0)';
+
+            createConfetti(); 
+        }
+
+        function shareOnWhatsApp() {
+            if (generatedShareLink === '') {
+                alert('कुछ त्रुटि हुई है, कृपया अपना नाम फिर से दर्ज करें और लिंक जनरेट करें!');
+                return;
+            }
+
+            const senderNameForMessage = decodeURIComponent(new URLSearchParams(generatedShareLink.split('?')[1]).get('from'));
+            // Note: The 'sender' variable in this scope might not be defined if the user is creating their own link.
+            // Using senderNameForMessage for both cases for consistency.
+            const message = `${senderNameForMessage} के तरफ से आपको क्रिसमस की हार्दिक शुभकामनाएँ! एक मजेदार और Special Gift देखे: ${generatedShareLink}`;
+            const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function createConfetti() {
+            const colors = ['#e74c3c', '#2ecc71', '#f1c40f', '#ecf0f1', '#e74c3c', '#2ecc71']; 
+            for (let i = 0; i < 70; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.setProperty('--x', (Math.random() - 0.5) * 600 + 'px'); 
+                confetti.style.setProperty('--y', Math.random() * -150 + 'px'); 
+                document.body.appendChild(confetti);
+
+                confetti.addEventListener('animationend', () => {
+                    confetti.remove();
+                });
+            }
+        }
+
+        function createSnowflakes() {
+            for (let i = 0; i < 50; i++) {
+                const flake = document.createElement('div');
+                flake.classList.add('snow-flake');
+                flake.style.width = Math.random() * 5 + 5 + 'px'; 
+                flake.style.height = flake.style.width;
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = Math.random() * 5 + 5 + 's'; 
+                flake.style.animationDelay = Math.random() * 5 + 's'; 
+                snowfallContainer.appendChild(flake);
+            }
+        }
+    </script>
+</body>
+</html>
